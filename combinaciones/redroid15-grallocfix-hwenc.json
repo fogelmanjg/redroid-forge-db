@@ -1,0 +1,52 @@
+{
+  "id": "redroid15-grallocfix-hwenc",
+  "base": "redroid-15-2025-06-27",
+  "gapps": null,
+  "magisk": null,
+  "modulos": {
+    "redroid-gralloc-fix": 4,
+    "hwenc": 10
+  },
+  "soporte": "oficial",
+  "validaciones": [
+    {
+      "hardware": {
+        "vendor": "amd",
+        "gpu": "AMD Radeon Graphics (Renoir/Cezanne, integrated -- Ryzen 7 5700G)",
+        "driver": "radeonsi"
+      },
+      "fecha": "2026-11-28",
+      "forgeVersion": "1.0.0-rc.5",
+      "resultado": "ok",
+      "chequeos": [
+        {
+          "id": "doctor",
+          "resultado": "ok",
+          "detalle": "redroid-gralloc-fix reported applied (10-bit and YV12 video parts) on the three test instances; gpuMode=host, SurfaceFlinger RenderEngine on radeonsi (OpenGL ES 3.2 Mesa 24.0.8)"
+        },
+        {
+          "id": "hwenc.encoder-registrado",
+          "resultado": "ok",
+          "detalle": "c2.hardware.encoder.h264 listed in dumpsys media.player"
+        },
+        {
+          "id": "hwenc.screenrecord-frames",
+          "resultado": "ok",
+          "detalle": "screenrecord through c2.hardware.encoder.h264: 295 H.264 Constrained Baseline 1280x720 frames in 5 s, correct picture"
+        },
+        {
+          "id": "gpu.juegos-reales",
+          "resultado": "ok",
+          "detalle": "three open-source games from F-Droid, x86_64 builds, rendered on the host GPU: SuperTuxKart 1.4 (3D, tutorial track at 1280x720), Mindustry 160.8 (campaign at 1280x720) and Shattered Pixel Dungeon 4.0.2 (portrait 600x1000), one instance each, all at the same time"
+        },
+        {
+          "id": "estabilidad.sin-reinicio",
+          "resultado": "ok",
+          "detalle": "the three instances ran about 80 minutes with the games open and no Android restart, until they were stopped by hand; they booted again cleanly"
+        }
+      ],
+      "notas": "The minimal combination: the official Android 15 image with only the forced gralloc workaround and hardware encode, without GApps or ARM translation. Validated with demo instances on the development forge, whose modules are the same versions as 1.0.0-rc.6. The file redroid15-hwenc keeps the older validation of hwenc version 4."
+    }
+  ],
+  "problemasConocidos": []
+}
