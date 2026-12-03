@@ -4,7 +4,6 @@
   "gapps": "gapps-sdk35-r09-x86_64",
   "magisk": null,
   "modulos": {
-    "redroid-gralloc-fix": 4,
     "gapps": 3,
     "arm-translation": 3,
     "wifi-interno": 2,
@@ -16,7 +15,8 @@
       "hardware": {
         "vendor": "amd",
         "gpu": "AMD Radeon Graphics (Cezanne, integrated -- Ryzen 7 5700G)",
-        "driver": "radeonsi"
+        "driver": "radeonsi",
+        "familia": "renoir"
       },
       "fecha": "2026-11-21",
       "forgeVersion": "1.0.0-beta.3",
@@ -48,13 +48,15 @@
           "detalle": "hardware H.264 through the shared VA-API daemon (redroid-hwenc v0.3.0) with this instance's stream_id"
         }
       ],
-      "notas": "Validated by migrating a real instance rather than with a dedicated test campaign. The user then keeps it in a 48 h trial for the Google side (identity/certification of the migrated device), which is about the migration, not about this module combination."
+      "notas": "Validated by migrating a real instance rather than with a dedicated test campaign. The user then keeps it in a 48 h trial for the Google side (identity/certification of the migrated device), which is about the migration, not about this module combination.",
+      "gpuMode": "host"
     },
     {
       "hardware": {
         "vendor": "amd",
         "gpu": "AMD Radeon Graphics (Cezanne, integrated -- Ryzen 7 5700G)",
-        "driver": "radeonsi"
+        "driver": "radeonsi",
+        "familia": "renoir"
       },
       "fecha": "2026-11-27",
       "forgeVersion": "1.0.0-rc.6",
@@ -76,7 +78,8 @@
           "detalle": "pvz2-juan and pvz2-romina restarted on 27/11 to take version 4: both booted with the fix applied, the internal WiFi connected (about a minute after boot) and internet works"
         }
       ],
-      "notas": "Version 4 of redroid-gralloc-fix adds the YV12 video layout fix on top of version 3. The earlier validation in this file was made with version 3, and the rest of the combination is unchanged."
+      "notas": "Version 4 of redroid-gralloc-fix adds the YV12 video layout fix on top of version 3. The earlier validation in this file was made with version 3, and the rest of the combination is unchanged.",
+      "gpuMode": "host"
     }
   ],
   "problemasConocidos": [

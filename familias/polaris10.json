@@ -1,0 +1,21 @@
+{
+  "id": "polaris10",
+  "vendor": "amd",
+  "nombre": "AMD Polaris 10 (Radeon RX 470/480/570/580/590)",
+  "pci": [
+    "1002:67c0",
+    "1002:67c1",
+    "1002:67c2",
+    "1002:67c4",
+    "1002:67c7",
+    "1002:67c8",
+    "1002:67c9",
+    "1002:67ca",
+    "1002:67cc",
+    "1002:67cf",
+    "1002:67d0",
+    "1002:67df",
+    "1002:6fdf"
+  ],
+  "notas": "Mesa and the kernel's amdgpu name this chip POLARIS10; the PCI ids are the kernel's own list for it."
+}

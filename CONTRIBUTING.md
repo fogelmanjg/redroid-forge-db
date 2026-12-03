@@ -6,7 +6,13 @@ The database is only worth as much as its validations: every claim has to be **r
 
 1. Test it with redroid-forge on **the unmodified official image** (hand-built images are not accepted).
 2. Create (or edit) the file `combinaciones/<id>.json` with an entry in `validaciones`:
-   - `hardware`: `vendor` (`amd`/`intel`/`nvidia`), `gpu` and `driver`.
+   - `hardware`: `vendor` (`amd`/`intel`/`nvidia`), `familia` (a GPU family id from `familias/`), `gpu`
+     and `driver`. If your GPU's PCI id (`lspci -nn`) is in no family, add it to the right family, or
+     add a family named as the driver names the chip (Mesa's chip name on AMD, the generation on Intel).
+   - `gpuMode`: `host` or `guest`, the instance's GPU mode.
+   - `modulos` of the combination: only the modules you chose. Not the ones the forge applies on its
+     own (`redroid-gralloc-fix`). A combination you validate also covers every subset of it on the same
+     GPU family and mode, so validate the largest one you use.
    - `fecha`, `forgeVersion` and `resultado` (`ok` / `parcial` / `falla`).
    - `chequeos`: a list of `{ id, resultado, detalle }` — what you ran and what it gave. They must be repeatable.
    - `notas` and `evidencia` (link to a PR, issue, logs).

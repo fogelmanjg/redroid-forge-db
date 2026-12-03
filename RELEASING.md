@@ -7,8 +7,9 @@ Signing is done **by hand, on the releaser's machine**, with the private key pro
 # 1. Bump the serial (always higher than the previous one: it is the anti-rollback protection)
 #    edit meta.json -> "serial": N+1   (and minForgeVersion if needed)
 
-# 2. Build and validate (uses redroid-forge's validator)
-node tools/build.js --forge <redroid-forge checkout>
+# 2. Build and validate (uses redroid-forge's validator). It lists the validations a larger
+#    combination already covers; --prune removes them in this serial (review the diff before signing)
+node tools/build.js --forge <redroid-forge checkout> --prune
 
 # 3. Sign (it asks for the passphrase on the terminal)
 node tools/db-sign.js sign dist/database.json ~/.redroid-forge-keys/db-signing.key

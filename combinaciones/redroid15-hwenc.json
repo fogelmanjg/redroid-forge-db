@@ -12,7 +12,8 @@
       "hardware": {
         "vendor": "amd",
         "gpu": "Radeon RX 480 (Polaris10)",
-        "driver": "radeonsi"
+        "driver": "radeonsi",
+        "familia": "polaris10"
       },
       "fecha": "2026-10-06",
       "forgeVersion": "0.1.0",
@@ -65,13 +66,15 @@
         }
       ],
       "notas": "Hardware decode of H.264 and HEVC (8 and 10 bits) verified bit by bit against ffmpeg. The encode checks are inherited from the validation of module v3 (the encoder did not change). In real use with SmartTube 1080p60 and scrcpy there were two intermittent VCE hangs (ring vce0 timeout, GPU reset) in ~16 min: see problemasConocidos.",
-      "evidencia": "https://github.com/fogelmanjg/redroid-forge/pull/15"
+      "evidencia": "https://github.com/fogelmanjg/redroid-forge/pull/15",
+      "gpuMode": "host"
     },
     {
       "hardware": {
         "vendor": "intel",
         "gpu": "Iris Xe (TigerLake-LP GT2)",
-        "driver": "iHD"
+        "driver": "iHD",
+        "familia": "tgl"
       },
       "fecha": "2026-10-07",
       "forgeVersion": "0.1.0",
@@ -129,7 +132,8 @@
         }
       ],
       "notas": "It required two Intel-specific fixes: intel-media-driver in the backend image and normalization of Annex-B start codes to 4 bytes in the daemon (iHD emits 3 and MPEG4Writer's CSD parser requires 4). 1000x600 instance with a 3 GB cap, real use ~1.6 GB. Hardware decode verified on the same machine on 07/10/2026 (laptop CPU). The direct download through vaDeriveImage passed the self-check on Intel. The CPU saving with VP9 is modest because the software decoder is very efficient.",
-      "evidencia": "https://github.com/fogelmanjg/redroid-forge/pull/15"
+      "evidencia": "https://github.com/fogelmanjg/redroid-forge/pull/15",
+      "gpuMode": "host"
     }
   ],
   "problemasConocidos": [
@@ -137,7 +141,8 @@
       "id": "polaris-vce-timeout-intermitente",
       "hardware": {
         "vendor": "amd",
-        "gpu": "Radeon RX 480 (Polaris10)"
+        "gpu": "Radeon RX 480 (Polaris10)",
+        "familia": "polaris10"
       },
       "descripcion": "With decode and encode (scrcpy) at the same time at 1080p60, a VCE timeout (ring vce0 timeout) that resets the GPU and restarts Android was seen twice in ~16 min. The daemon relaunches by itself. Not reproduced with decode only; suspected causes are the VCE waking up after being idle, or the old driver/VA-API of that generation."
     },

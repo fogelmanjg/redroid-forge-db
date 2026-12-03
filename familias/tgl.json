@@ -1,0 +1,19 @@
+{
+  "id": "tgl",
+  "vendor": "intel",
+  "nombre": "Intel Tiger Lake (Iris Xe, 11th gen Core)",
+  "pci": [
+    "8086:9a40",
+    "8086:9a49",
+    "8086:9a59",
+    "8086:9a60",
+    "8086:9a68",
+    "8086:9a70",
+    "8086:9a78",
+    "8086:9ac0",
+    "8086:9ac9",
+    "8086:9ad9",
+    "8086:9af8"
+  ],
+  "notas": "Mesa names it TGL; the PCI ids are Mesa's own list for it."
+}

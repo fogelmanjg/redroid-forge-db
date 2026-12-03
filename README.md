@@ -24,9 +24,11 @@ redroid-forge uses this database to tell the user whether their instance is on k
 ```
 bases/*.json          one per official base image (identified by sha256 digest, not by tag)
 paquetes/*.json       one per GApps/Magisk package (source + mandatory sha256)
-combinaciones/*.json  one per combination + its per-hardware validations, with checks
+combinaciones/*.json  one per combination + its validations (GPU family and mode), with checks
+familias/*.json       GPU families: an id named as the driver names the chip, and its PCI ids
 meta.json             schemaVersion, serial (monotonic) and minForgeVersion
-tools/build.js        compiles everything into dist/database.json and validates it
+tools/build.js        compiles everything into dist/database.json and validates it; --prune removes
+                      the validations a larger combination already covers
 tools/check-urls.js   checks that every package still downloads to the declared sha256
 tools/db-sign.js      generates the signing key and signs/verifies (dependency-free)
 ```

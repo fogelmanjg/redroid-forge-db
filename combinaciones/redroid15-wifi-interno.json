@@ -12,7 +12,8 @@
       "hardware": {
         "vendor": "amd",
         "gpu": "Ryzen 5700G (Renoir, iGPU)",
-        "driver": "radeonsi"
+        "driver": "radeonsi",
+        "familia": "renoir"
       },
       "fecha": "2026-10-24",
       "forgeVersion": "0.1.0",
@@ -40,7 +41,8 @@
         }
       ],
       "notas": "This validates the hwsim-backed wifi-interno module as an addable module on the stock official image (no custom AOSP build needed by the user). It is NOT the virt_wifi-backed alternative (wifi-interno-virtwifi module): that one remains experimental, is not part of redroid-forge's first functional release, and has a known unresolved kernel hang on real scan/connect -- intentionally left out of this database until it is validated end to end.",
-      "evidencia": "https://github.com/fogelmanjg/redroid-forge/commit/88fe304"
+      "evidencia": "https://github.com/fogelmanjg/redroid-forge/commit/88fe304",
+      "gpuMode": null
     }
   ],
   "problemasConocidos": [

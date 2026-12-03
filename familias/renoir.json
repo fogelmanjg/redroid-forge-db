@@ -1,0 +1,12 @@
+{
+  "id": "renoir",
+  "vendor": "amd",
+  "nombre": "AMD Renoir (Vega integrated: Ryzen 4000/5000 APUs, Renoir, Lucienne, Cezanne, Barcelo)",
+  "pci": [
+    "1002:15e7",
+    "1002:1636",
+    "1002:1638",
+    "1002:164c"
+  ],
+  "notas": "Mesa and the kernel's amdgpu name all these RENOIR: Cezanne (Ryzen 5000G, e.g. 5700G) has the same integrated GPU as Renoir."
+}
