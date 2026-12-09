@@ -1,0 +1,72 @@
+{
+  "id": "redroid15-gapps-hwenc-hwdec-armtranslation-aurorastore-wifiinterno",
+  "base": "redroid-15-2025-06-27",
+  "gapps": "gapps-sdk35-r09-x86_64",
+  "magisk": null,
+  "modulos": {
+    "gapps": 3,
+    "hwenc": 10,
+    "hwdec": 1,
+    "arm-translation": 3,
+    "aurora-store": 2,
+    "wifi-interno": 2
+  },
+  "soporte": "oficial",
+  "validaciones": [
+    {
+      "hardware": {
+        "vendor": "amd",
+        "gpu": "AMD Radeon Graphics (Cezanne, integrated -- Ryzen 7 5700G)",
+        "driver": "radeonsi",
+        "familia": "renoir"
+      },
+      "fecha": "2026-12-09",
+      "forgeVersion": "1.1.0",
+      "resultado": "ok",
+      "gpuMode": "host",
+      "chequeos": [
+        {
+          "id": "produccion.arranque",
+          "resultado": "ok",
+          "detalle": "antimater on redroid-forge-prod (an existing instance with its own /data) recreated with every module this host supports: boot_completed in about 20 s, both on the first start and after the recreate that added hwdec"
+        },
+        {
+          "id": "wifi-interno.conectado",
+          "resultado": "ok",
+          "detalle": "connected to 'jg-wifi' and validated by Android on both boots, with no extra restart; default network active, 8.8.8.8 answers, DNS resolves"
+        },
+        {
+          "id": "gapps.play-store",
+          "resultado": "ok",
+          "detalle": "Play Store opens signed in and loads its content; GMS present"
+        },
+        {
+          "id": "aurora-store.instalada",
+          "resultado": "ok",
+          "detalle": "Aurora Store installed and opens, next to the Play Store"
+        },
+        {
+          "id": "app-webview.juego-real",
+          "resultado": "ok",
+          "detalle": "the instance's own game, Antimatter Dimensions (kajfosz.antimatterdimensions 3.21.2, x86_64, a WebView game), starts and stays up, with its WebView renderer sandboxed"
+        },
+        {
+          "id": "arm-translation.juego-real",
+          "resultado": "ok",
+          "detalle": "an ARM-only Unity game (Hero Wars, com.nexters.herowars, primaryCpuAbi arm64-v8a, the same APK splits as retrato-foto) installed on this instance: it loads its lib/arm64 libraries through the native bridge, is reported fully drawn after 31 s and stays on screen with no crash"
+        },
+        {
+          "id": "hwdec.decode-real",
+          "resultado": "ok",
+          "detalle": "media_codecs.xml lists c2.hardware.decoder.h264, .hevc and .vp9 served by the Codec2 VA-API HAL; the Play Store decoded VP9 video through c2.hardware.decoder.vp9 (two sessions, the first about 8 s, closed normally), with no VA-API errors in the log"
+        },
+        {
+          "id": "hwenc-hwdec.simultaneos",
+          "resultado": "ok",
+          "detalle": "the hardware VP9 decoder and the hwenc H.264 encoder (a live scrcpy stream of the same instance) were open at the same time with no hang or error. The hang documented for hwenc + hwdec together was seen on Polaris; it does not happen on this family"
+        }
+      ],
+      "notas": "The user had already used this instance with this module set for a long time before this check; this run confirms nothing broke since. The gapps and aurora-store modules keep their versions (3 and 2) in redroid-forge 1.2.0, which only stops them writing the WebView --no-sandbox line (#65)."
+    }
+  ]
+}
