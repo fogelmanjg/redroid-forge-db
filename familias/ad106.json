@@ -1,0 +1,16 @@
+{
+  "id": "ad106",
+  "vendor": "nvidia",
+  "nombre": "NVIDIA AD106 (Ada Lovelace: RTX 4060 Ti, some RTX 4060, RTX 4070 laptop)",
+  "pci": [
+    "10de:2803",
+    "10de:2805",
+    "10de:2808",
+    "10de:2820",
+    "10de:2822",
+    "10de:2838",
+    "10de:2860",
+    "10de:2878"
+  ],
+  "notas": "Many RTX 4060 cards use a different chip, AD107 (10de:2882), which is not in this family because nobody has tested it."
+}

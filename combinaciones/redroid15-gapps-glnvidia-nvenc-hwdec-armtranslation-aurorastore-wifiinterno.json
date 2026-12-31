@@ -1,0 +1,146 @@
+{
+  "id": "redroid15-gapps-glnvidia-nvenc-hwdec-armtranslation-aurorastore-wifiinterno",
+  "base": "redroid-15-2025-06-27",
+  "gapps": "gapps-sdk35-r09-x86_64",
+  "magisk": null,
+  "modulos": {
+    "gapps": 3,
+    "gl-nvidia": 1,
+    "nvenc": 3,
+    "hwdec": 1,
+    "arm-translation": 3,
+    "aurora-store": 2,
+    "wifi-interno": 2
+  },
+  "soporte": "comunidad",
+  "validaciones": [
+    {
+      "hardware": {
+        "vendor": "nvidia",
+        "gpu": "GeForce RTX 4060 (AD106)",
+        "driver": "nvidia 620.70.06",
+        "familia": "ad106"
+      },
+      "fecha": "2026-12-31",
+      "forgeVersion": "1.7.0-rc.3",
+      "resultado": "parcial",
+      "gpuMode": "host",
+      "chequeos": [
+        {
+          "id": "arranque",
+          "resultado": "ok",
+          "detalle": "new instance created through the API with every module: running in seconds, boot completed"
+        },
+        {
+          "id": "gl-nvidia.3d",
+          "resultado": "ok",
+          "detalle": "SurfaceFlinger reports \"Mesa, virgl (NVIDIA GeForce RTX 4060/PCIe/SSE2)\", OpenGL ES 3.2"
+        },
+        {
+          "id": "arm-translation.juego-real",
+          "resultado": "ok",
+          "detalle": "SuperTuxKart 1.4 from F-Droid installed with its arm64-v8a libraries: it starts, draws a correct picture in 3D and stays up"
+        },
+        {
+          "id": "nvenc.un-stream",
+          "resultado": "ok",
+          "detalle": "with a single video stream, screenrecord encodes through c2.nvenc.encoder.h264 at about 60 fps with a correct picture"
+        },
+        {
+          "id": "nvenc.dos-streams",
+          "resultado": "falla",
+          "detalle": "with two video streams at the same time (two viewers of one instance, or two instances) both pictures break: the host daemon has one encoder for everybody"
+        },
+        {
+          "id": "hwdec.h264-hevc",
+          "resultado": "ok",
+          "detalle": "H.264 854x480 and 406x720 and HEVC 1280x720, 240 frames each: every frame identical to ffmpeg's software decoder"
+        },
+        {
+          "id": "hwdec.vp9",
+          "resultado": "falla",
+          "detalle": "VP9 640x360: 236 of 240 frames differ slightly from the software decoder (at most 11 of 255 on the RTX 4060). Bug of nvidia-vaapi-driver, fixed by its pull request 477, not merged yet"
+        },
+        {
+          "id": "wifi-interno.conectado",
+          "resultado": "ok",
+          "detalle": "connected to 'jg-wifi', validated by Android, DNS resolves"
+        },
+        {
+          "id": "gapps.play-store",
+          "resultado": "ok",
+          "detalle": "GMS present; the Play Store opens and offers to sign in"
+        },
+        {
+          "id": "aurora-store.instalada",
+          "resultado": "ok",
+          "detalle": "Aurora Store installed and opens, next to the Play Store"
+        }
+      ]
+    },
+    {
+      "hardware": {
+        "vendor": "nvidia",
+        "gpu": "GeForce GTX 1050 Ti (GP107)",
+        "driver": "nvidia 580.105.08",
+        "familia": "gp107"
+      },
+      "fecha": "2026-12-31",
+      "forgeVersion": "1.7.0-rc.3",
+      "resultado": "parcial",
+      "gpuMode": "host",
+      "chequeos": [
+        {
+          "id": "arranque",
+          "resultado": "ok",
+          "detalle": "existing instance recreated with every module: boot completed"
+        },
+        {
+          "id": "gl-nvidia.3d",
+          "resultado": "ok",
+          "detalle": "SurfaceFlinger reports \"Mesa, virgl (NVIDIA GeForce GTX 1050 Ti/PCIe/SSE2)\", OpenGL ES 3.2"
+        },
+        {
+          "id": "arm-translation.juego-real",
+          "resultado": "ok",
+          "detalle": "SuperTuxKart 1.4 from F-Droid installed with its arm64-v8a libraries: it starts, draws a correct picture in 3D and stays up"
+        },
+        {
+          "id": "nvenc.un-stream",
+          "resultado": "ok",
+          "detalle": "with a single video stream, screenrecord encodes through c2.nvenc.encoder.h264 at about 60 fps with a correct picture"
+        },
+        {
+          "id": "nvenc.dos-streams",
+          "resultado": "falla",
+          "detalle": "with two video streams at the same time (two viewers of one instance, or two instances) both pictures break: the host daemon has one encoder for everybody"
+        },
+        {
+          "id": "hwdec.h264-hevc",
+          "resultado": "ok",
+          "detalle": "H.264 854x480 and 406x720 and HEVC 1280x720, 240 frames each: every frame identical to ffmpeg's software decoder"
+        },
+        {
+          "id": "hwdec.vp9",
+          "resultado": "falla",
+          "detalle": "VP9 640x360: 236 of 240 frames differ slightly from the software decoder (at most 11 of 255 on the RTX 4060). Bug of nvidia-vaapi-driver, fixed by its pull request 477, not merged yet"
+        },
+        {
+          "id": "wifi-interno.conectado",
+          "resultado": "ok",
+          "detalle": "connected to 'jg-wifi', validated by Android, DNS resolves"
+        },
+        {
+          "id": "gapps.play-store",
+          "resultado": "ok",
+          "detalle": "GMS present; the Play Store opens and asks to certify the device, because its Android ID is not registered yet"
+        },
+        {
+          "id": "aurora-store.instalada",
+          "resultado": "ok",
+          "detalle": "Aurora Store installed and opens, next to the Play Store"
+        }
+      ]
+    }
+  ]
+}
