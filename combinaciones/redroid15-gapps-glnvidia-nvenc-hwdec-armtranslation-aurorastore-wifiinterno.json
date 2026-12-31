@@ -6,13 +6,13 @@
   "modulos": {
     "gapps": 3,
     "gl-nvidia": 1,
-    "nvenc": 3,
+    "nvenc": 4,
     "hwdec": 1,
     "arm-translation": 3,
     "aurora-store": 2,
     "wifi-interno": 2
   },
-  "soporte": "comunidad",
+  "soporte": "oficial",
   "validaciones": [
     {
       "hardware": {
@@ -22,14 +22,14 @@
         "familia": "ad106"
       },
       "fecha": "2026-12-31",
-      "forgeVersion": "1.7.0-rc.3",
-      "resultado": "parcial",
+      "forgeVersion": "1.7.0-rc.4",
+      "resultado": "ok",
       "gpuMode": "host",
       "chequeos": [
         {
           "id": "arranque",
           "resultado": "ok",
-          "detalle": "new instance created through the API with every module: running in seconds, boot completed"
+          "detalle": "existing instance recreated with every module: boot completed"
         },
         {
           "id": "gl-nvidia.3d",
@@ -47,19 +47,19 @@
           "detalle": "with a single video stream, screenrecord encodes through c2.nvenc.encoder.h264 at about 60 fps with a correct picture"
         },
         {
-          "id": "nvenc.dos-streams",
-          "resultado": "falla",
-          "detalle": "with two video streams at the same time (two viewers of one instance, or two instances) both pictures break: the host daemon has one encoder for everybody"
+          "id": "nvenc.varios-streams",
+          "resultado": "ok",
+          "detalle": "two recordings of this instance and two of another one at the same time, 56-58 fps, correct picture in all four; 12 streams at once is the limit of this card, further ones are refused"
         },
         {
           "id": "hwdec.h264-hevc",
           "resultado": "ok",
-          "detalle": "H.264 854x480 and 406x720 and HEVC 1280x720, 240 frames each: every frame identical to ffmpeg's software decoder"
+          "detalle": "H.264 and HEVC up to 1280x720: every frame identical to a software decoder"
         },
         {
           "id": "hwdec.vp9",
-          "resultado": "falla",
-          "detalle": "VP9 640x360: 236 of 240 frames differ slightly from the software decoder (at most 11 of 255 on the RTX 4060). Bug of nvidia-vaapi-driver, fixed by its pull request 477, not merged yet"
+          "resultado": "ok",
+          "detalle": "VP9 640x360 and 1280x720: every frame identical to a software decoder, with the driver that scripts/setup-modules.sh builds (nvidia-vaapi-driver 0.0.18 plus its pull request 477)"
         },
         {
           "id": "wifi-interno.conectado",
@@ -76,7 +76,8 @@
           "resultado": "ok",
           "detalle": "Aurora Store installed and opens, next to the Play Store"
         }
-      ]
+      ],
+      "notas": "The ARM game and Aurora Store were checked on 1.7.0-rc.3, with the same version of those modules. Apps that use Android's basic player still decode in software (redroid-forge issue 132)."
     },
     {
       "hardware": {
@@ -86,8 +87,8 @@
         "familia": "gp107"
       },
       "fecha": "2026-12-31",
-      "forgeVersion": "1.7.0-rc.3",
-      "resultado": "parcial",
+      "forgeVersion": "1.7.0-rc.4",
+      "resultado": "ok",
       "gpuMode": "host",
       "chequeos": [
         {
@@ -111,19 +112,19 @@
           "detalle": "with a single video stream, screenrecord encodes through c2.nvenc.encoder.h264 at about 60 fps with a correct picture"
         },
         {
-          "id": "nvenc.dos-streams",
-          "resultado": "falla",
-          "detalle": "with two video streams at the same time (two viewers of one instance, or two instances) both pictures break: the host daemon has one encoder for everybody"
+          "id": "nvenc.varios-streams",
+          "resultado": "ok",
+          "detalle": "three recordings of the instance at the same time at 57 fps, and two scrcpy clients at the same time: correct picture in all of them"
         },
         {
           "id": "hwdec.h264-hevc",
           "resultado": "ok",
-          "detalle": "H.264 854x480 and 406x720 and HEVC 1280x720, 240 frames each: every frame identical to ffmpeg's software decoder"
+          "detalle": "H.264 and HEVC up to 1280x720: every frame identical to a software decoder"
         },
         {
           "id": "hwdec.vp9",
-          "resultado": "falla",
-          "detalle": "VP9 640x360: 236 of 240 frames differ slightly from the software decoder (at most 11 of 255 on the RTX 4060). Bug of nvidia-vaapi-driver, fixed by its pull request 477, not merged yet"
+          "resultado": "ok",
+          "detalle": "VP9 640x360 and 1280x720: every frame identical to a software decoder, with the driver that scripts/setup-modules.sh builds (nvidia-vaapi-driver 0.0.18 plus its pull request 477)"
         },
         {
           "id": "wifi-interno.conectado",
@@ -140,7 +141,8 @@
           "resultado": "ok",
           "detalle": "Aurora Store installed and opens, next to the Play Store"
         }
-      ]
+      ],
+      "notas": "The ARM game and Aurora Store were checked on 1.7.0-rc.3, with the same version of those modules. Apps that use Android's basic player still decode in software (redroid-forge issue 132)."
     }
   ]
 }
